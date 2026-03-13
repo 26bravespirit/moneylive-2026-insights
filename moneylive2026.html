@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MoneyLIVE Summit 2026 · 深度洞察报告</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=Source+Code+Pro:wght@400;600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --paper: #faf9f6;
+    --accent: #c9a959;
+    --accent-deep: #8b6914;
+    --blue: #2d4a7a;
+    --blue-light: #e8eef6;
+    --red: #b8383b;
+    --green: #2a6a4e;
+    --green-light: #e6f2ec;
+    --grey: #6b7280;
+    --grey-light: #f3f4f6;
+    --border: #e5e5e0;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 6px 24px rgba(0,0,0,0.04);
+    --shadow-hover: 0 2px 8px rgba(0,0,0,0.08), 0 12px 40px rgba(0,0,0,0.06);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', 'Noto Sans SC', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.75;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ===== HEADER ===== */
+  .hero {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 40%, #0f3460 100%);
+    color: #fff;
+    padding: 80px 40px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(ellipse at 30% 50%, rgba(201,169,89,0.12) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(45,74,122,0.2) 0%, transparent 50%);
+    animation: drift 20s ease-in-out infinite alternate;
+  }
+  @keyframes drift {
+    from { transform: translate(0,0) rotate(0deg); }
+    to { transform: translate(-3%,2%) rotate(1deg); }
+  }
+  .hero-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(201,169,89,0.2);
+    border: 1px solid rgba(201,169,89,0.4);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 3px;
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+  .hero-meta {
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    margin-top: 20px;
+  }
+  .hero-meta strong { color: rgba(255,255,255,0.85); }
+
+  /* ===== LAYOUT ===== */
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ===== SECTION ===== */
+  .section {
+    padding: 56px 0 40px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section:last-child { border-bottom: none; }
+  .section-num {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent-deep);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--ink);
+  }
+  .section-lead {
+    font-size: 15px;
+    color: var(--grey);
+    margin-bottom: 32px;
+    max-width: 680px;
+  }
+
+  /* ===== OVERVIEW BOX ===== */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 36px;
+  }
+  .stat-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .stat-card .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--blue);
+    line-height: 1;
+  }
+  .stat-card .label {
+    font-size: 12px;
+    color: var(--grey);
+    margin-top: 6px;
+    font-weight: 500;
+  }
+
+  /* ===== THEME TRACKS ===== */
+  .track {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: box-shadow 0.3s ease;
+  }
+  .track:hover { box-shadow: var(--shadow-hover); }
+  .track-header {
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .track-icon {
+    width: 40px; height: 40px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .track-icon.ai { background: #ede9fe; }
+  .track-icon.core { background: #dbeafe; }
+  .track-icon.pay { background: #fef3c7; }
+  .track-icon.risk { background: #fee2e2; }
+  .track-icon.strat { background: var(--green-light); }
+
+  .track-title {
+    font-family: 'DM Sans', 'Noto Sans SC', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .track-sub {
+    font-size: 13px;
+    color: var(--grey);
+  }
+  .track-body { padding: 20px 24px; }
+  .track-body p { margin-bottom: 14px; }
+  .track-body p:last-child { margin-bottom: 0; }
+
+  /* ===== QUOTE ===== */
+  .quote {
+    background: var(--grey-light);
+    border-left: 3px solid var(--accent);
+    padding: 16px 20px;
+    margin: 16px 0;
+    border-radius: 0 8px 8px 0;
+    font-size: 14.5px;
+  }
+  .quote .text {
+    font-style: italic;
+    color: var(--ink);
+    line-height: 1.7;
+  }
+  .quote .attr {
+    font-size: 12px;
+    color: var(--grey);
+    margin-top: 8px;
+    font-style: normal;
+    font-weight: 600;
+  }
+
+  /* ===== SPEAKERS TABLE ===== */
+  .speakers-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    margin: 16px 0;
+  }
+  .speakers-table th {
+    background: var(--ink);
+    color: #fff;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .speakers-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .speakers-table tr:nth-child(even) td { background: #fafafa; }
+  .speakers-table .name { font-weight: 600; white-space: nowrap; }
+  .speakers-table .role { color: var(--grey); font-size: 12px; }
+
+  /* ===== SIGNAL BADGES ===== */
+  .signal {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 3px;
+    letter-spacing: 0.5px;
+  }
+  .signal.consensus { background: #d1fae5; color: #065f46; }
+  .signal.debating { background: #fef3c7; color: #92400e; }
+  .signal.emerging { background: #ede9fe; color: #5b21b6; }
+
+  /* ===== MATURITY TABLE ===== */
+  .maturity-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .maturity-row {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 12px;
+    align-items: center;
+    padding: 12px 16px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+  }
+  .maturity-row .topic { font-weight: 600; }
+  .maturity-row .detail { color: var(--grey); font-size: 13px; }
+
+  /* ===== AGENDA HIGHLIGHT ===== */
+  .agenda-day {
+    margin-bottom: 28px;
+  }
+  .agenda-day h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--blue);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--blue);
+    display: inline-block;
+  }
+  .agenda-item {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: 13.5px;
+  }
+  .agenda-item .time {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 12px;
+    color: var(--grey);
+    font-weight: 600;
+  }
+  .agenda-item .title { font-weight: 600; }
+  .agenda-item .speakers-inline { color: var(--grey); font-size: 12.5px; }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.5);
+    padding: 40px 24px;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+  .footer strong { color: rgba(255,255,255,0.75); }
+
+  /* ===== EMPHASIS ===== */
+  .hl { color: var(--accent-deep); font-weight: 600; }
+  .sub-h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 24px 0 12px;
+    color: var(--ink);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 640px) {
+    .hero { padding: 48px 20px 40px; }
+    .overview-grid { grid-template-columns: 1fr 1fr; }
+    .agenda-item { grid-template-columns: 1fr; }
+    .agenda-item .time { margin-bottom: -4px; }
+    .speakers-table { font-size: 12px; }
+    .speakers-table td, .speakers-table th { padding: 8px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== HERO ==================== -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">CONFERENCE INTELLIGENCE REPORT</div>
+    <h1>MoneyLIVE Summit <em>2026</em><br>深度洞察报告</h1>
+    <p style="font-size:17px;color:rgba(255,255,255,0.75);max-width:620px;line-height:1.7;margin-top:12px;">
+      欧洲最高级别银行与支付峰会的核心观点、嘉宾发言与趋势信号提取
+    </p>
+    <div class="hero-meta">
+      <strong>2026年3月9-10日</strong> · London Business Design Centre · 整理日期：2026年3月13日
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+<!-- ==================== 01 EVENT OVERVIEW ==================== -->
+<section class="section">
+  <div class="section-num">01</div>
+  <h2>会议概览</h2>
+  <p class="section-lead">MoneyLIVE Summit 是欧洲最资深的银行与支付峰会，2026 年已是第 30+ 年举办。</p>
+
+  <div class="overview-grid">
+    <div class="stat-card">
+      <div class="num">2,000+</div>
+      <div class="label">参会者</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">200+</div>
+      <div class="label">演讲嘉宾</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">60%</div>
+      <div class="label">来自金融机构</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">75%</div>
+      <div class="label">C-level / 总监级</div>
+    </div>
+  </div>
+
+  <p>本届峰会参会机构涵盖 Barclays、Revolut、Lloyds Banking Group、Standard Chartered、ING、HSBC、Deutsche Bank、NatWest、Nationwide、Starling Bank、Monzo、bunq、Nordea、Danske Bank、Commerzbank、ABN AMRO、BBVA、Alipay 等，以及 FCA、European Banking Authority、European Commission 等监管方。内容横跨银行战略、AI 落地、支付现代化、风险合规、开放金融等 11 个议题方向。</p>
+</section>
+
+<!-- ==================== 02 KEY SPEAKERS ==================== -->
+<section class="section">
+  <div class="section-num">02</div>
+  <h2>核心嘉宾阵容</h2>
+  <p class="section-lead">Day 1 由 Barclays、Standard Chartered、ING 三大行 CEO/COO 领衔开幕 keynote</p>
+
+  <table class="speakers-table">
+    <thead>
+      <tr><th>嘉宾</th><th>职位 / 机构</th><th>参与议题方向</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="name">Vim Maru</td><td><span class="role">CEO, Barclays UK</span></td><td>银行战略、技术与人融合</td></tr>
+      <tr><td class="name">Francesca Carlesi</td><td><span class="role">CEO, Revolut UK</span></td><td>挑战者银行增长策略</td></tr>
+      <tr><td class="name">Saif Malik</td><td><span class="role">CEO UK, Standard Chartered</span></td><td>CEO Leaders Forum</td></tr>
+      <tr><td class="name">Marnix van Stiphout</td><td><span class="role">Group COO, ING</span></td><td>大规模数字敏捷性</td></tr>
+      <tr><td class="name">Amit Thawani</td><td><span class="role">CIO, Lloyds Banking Group</span></td><td>技术战略</td></tr>
+      <tr><td class="name">Ulku Rowe</td><td><span class="role">CIO Commercial, Lloyds Banking Group</span></td><td>核心银行现代化</td></tr>
+      <tr><td class="name">Bianca Zwart</td><td><span class="role">Chief Strategy Officer, bunq</span></td><td>客户优先的颠覆策略</td></tr>
+      <tr><td class="name">Kasper Davidsen</td><td><span class="role">Chief AI Officer, Danske Bank</span></td><td>企业级 AI / GenAI</td></tr>
+      <tr><td class="name">Divya Bhardwaj</td><td><span class="role">COO, Uber Payments</span></td><td>支付运营</td></tr>
+      <tr><td class="name">Ville Sointu</td><td><span class="role">Chief Strategist Digital Currencies, Nordea</span></td><td>稳定币 & CBDC</td></tr>
+      <tr><td class="name">Harriet Rees</td><td><span class="role">Group CIO, Starling Bank</span></td><td>技术创新</td></tr>
+      <tr><td class="name">Michael Goemans</td><td><span class="role">Head of UK Transactional Banking, Investec</span></td><td>Build vs Buy 战略</td></tr>
+      <tr><td class="name">Ross Jones</td><td><span class="role">Global Head of Payments, Barclays</span></td><td>跨境支付与流动性</td></tr>
+      <tr><td class="name">Vijay Lulla</td><td><span class="role">EMEA Head Cross-Currency Payments, JP Morgan</span></td><td>稳定币与代币化存款</td></tr>
+      <tr><td class="name">Dovile Naktinyte</td><td><span class="role">RTGS & Payments, Bank of England</span></td><td>支付基础设施</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:13px;color:var(--grey);margin-top:8px;">此外还有来自 Bank of America、European Banking Authority、Deutsche Bank、Commerzbank、HSBC、NatWest、Nationwide、Monzo、Credit Agricole、Alipay、FCA、Post Office 等机构的高管参与圆桌和专题讨论。</p>
+</section>
+
+<!-- ==================== 03 FIVE THEME TRACKS ==================== -->
+<section class="section">
+  <div class="section-num">03</div>
+  <h2>五大议题主线 · 深度拆解</h2>
+  <p class="section-lead">基于官方议程、会后复盘文章和嘉宾发言，提取五条核心信息主线</p>
+
+  <!-- TRACK 1: AI -->
+  <div class="track">
+    <div class="track-header">
+      <div class="track-icon ai">🧠</div>
+      <div>
+        <div class="track-title">主线一：AI 落地与规模化</div>
+        <div class="track-sub">从实验到架构，从功能到基础设施</div>
+      </div>
+    </div>
+    <div class="track-body">
+      <p><strong>核心转变：AI 已从"feature request"变成"architecture question"。</strong>会场上几乎每个角落都在谈论 AI，但与 2025 年的炒作周期相比，今年的基调务实得多。银行领导者谈论的是个性化、更好的决策、更锐利的洞察，以及迁移速度。银行不再把 AI 当作核心工作完成后再添加的东西——他们现在就为之设计架构。</p>
+
+      <div class="quote">
+        <div class="text">"Banks used to compete on balance sheet, now they compete on technology."</div>
+        <div class="attr">— Ulku Rowe, CIO Commercial, Lloyds Banking Group</div>
+      </div>
+
+      <p class="sub-h3">关键议题方向</p>
+      <p><span class="hl">认知银行（Cognitive Banking）</span>：银行如何超越被动式客户体验，走向预测性分析？如何基于客户行为进行个性化和细分？AI 如何实现实时上下文推荐？</p>
+      <p><span class="hl">AI Agent 应用</span>：从客服聊天机器人到端到端交易处理，Agentic AI 正在从"预测"走向"自主执行"。会上讨论了 AI Agent 在 KYC 审核、反欺诈调查、贷款预审批中的实际部署场景。</p>
+      <p><span class="hl">"人在环上"而非"人在环中"</span>：Publicis Sapient 在会前预告文章中指出，随着 AI 规模化带来的容量限制，2026 年的关键叙事从"human in the loop"转向"human over the loop"——AI 承担繁重工作，人类保留最终问责权和审查权。</p>
+      <p><span class="hl">负责任 AI 治理</span>：FCA 已表态不会出台 AI 专门规则，而是坚持原则导向、结果聚焦的监管方式。但 FCA 同时宣布启动面向 2030 的 AI 前瞻性评估，重点关注 Agentic AI 的风险和竞争影响。75% 的英国金融机构已在使用 AI，59% 报告了可衡量的生产力提升。</p>
+    </div>
+  </div>
+
+  <!-- TRACK 2: CORE BANKING -->
+  <div class="track">
+    <div class="track-header">
+      <div class="track-icon core">🏗️</div>
+      <div>
+        <div class="track-title">主线二：核心银行现代化</div>
+        <div class="track-sub">辩论期结束，进入交付期</div>
+      </div>
+    </div>
+    <div class="track-body">
+      <p><strong>这是本届峰会最大的共识信号。</strong>10x Banking 的会后复盘文章标题直接概括了这一转变："the core banking modernization debate is over, it's delivery time"。与会者的对话已经从讨论现代化转向实际交付——不是抽象的路线图，而是真正的程序、真正的架构变革和真正的商业成果：云原生、模块化、API 驱动。</p>
+
+      <div class="quote">
+        <div class="text">"We will not build core software; we will adopt and parameterize platforms while owning the customer-facing secret sauce."</div>
+        <div class="attr">— Michael Goemans, Head of UK Transactional Banking, Investec</div>
+      </div>
+
+      <p class="sub-h3">关键议题方向</p>
+      <p><span class="hl">Build vs Buy 共识形成</span>：行业越来越清晰地认识到哪里应该创新（客户面），哪里应该合作/采购（核心基础设施）。不再有人押注多年期的"big-bang"全面内部重建。</p>
+      <p><span class="hl">渐进式架构迁移</span>：务实的方法论已经成熟——从一个相邻领域快速启动，证明架构可行，然后有意识地扩展。这是可衡量的、可重复的。</p>
+      <p><span class="hl">现代化与 AI 就绪的交汇</span>：要有效、负责任、可扩展地使用 AI，你需要一个能支撑它的架构——模块化、API 驱动、实时。而这恰恰是遗留核心系统不具备的。现代化和 AI 就绪之间的连接在整个会场无处不在。</p>
+      <p><span class="hl">中小银行的优势窗口</span>：由于历史包袱更轻、决策链更短，中型银行和 Building Societies 在现代化进程中反而可以更快行动。</p>
+      <p><span class="hl">ROI 证明</span>：议程专门设有"从成本中心到收入驱动"的环节——如何向 CFO 证明 IT 转型的投资回报？如何识别切实收益、合适的分析时间框架和清晰的绩效指标？</p>
+    </div>
+  </div>
+
+  <!-- TRACK 3: PAYMENTS -->
+  <div class="track">
+    <div class="track-header">
+      <div class="track-icon pay">💳</div>
+      <div>
+        <div class="track-title">主线三：支付创新与开放金融</div>
+        <div class="track-sub">即时支付、稳定币、钱包战争与 SWIFT 终结论</div>
+      </div>
+    </div>
+    <div class="track-body">
+      <p><strong>支付环节是本届峰会内容密度最高的主线之一。</strong>涵盖了从即时支付轨道演进、稳定币与代币化存款，到卡片现代化和钱包战争的完整图谱。</p>
+
+      <div class="quote">
+        <div class="text">稳定币和代币化存款"can move at the speed of light"，但底层流动性无法以同样速度移动。这种错配限制了这些工具当前改变跨境支付的程度。</div>
+        <div class="attr">— Vijay Lulla, EMEA Head of Cross-Currency Payments, JP Morgan（MoneyLIVE 现场）</div>
+      </div>
+
+      <p class="sub-h3">关键议题方向</p>
+      <p><span class="hl">流动性是真正的瓶颈</span>：3 月 9 日的支付专题讨论（Barclays、JP Morgan、Bank of England、Intercope 参与）达成了重要共识——即时支付方案、稳定币和 CBDC 虽然必要但远远不够，真正的成功取决于可靠的流动性、可用数据和能支撑多轨道的基础设施。</p>
+      <p><span class="hl">稳定币：从炒作到用例验证</span>：JP Morgan 的 Lulla 指出，当前稳定币最直接的用例是大客户之间的流动性管理和内部转账——而非开放生态的跨境支付。Barclays 的 Jones 补充说，虽然一些企业在探索接受稳定币支付，但广泛需求仍然有限。会上还讨论了"SWIFT 终结论"——稳定币能否奠定新的国际支付制度？</p>
+      <p><span class="hl">钱包战争（Wallet Wars）</span>：专题圆桌讨论了 Apple Pay、Google Wallet、银行钱包和新兴数字钱包之间的竞争态势。核心问题是——在数字钱包主导的世界中，发卡机构如何实现无缝的数字优先发行？</p>
+      <p><span class="hl">FIDA 法规与开放金融</span>：欧洲金融数据访问（FIDA）法规的最新进展、银行 API 策略以及为开放金融做准备是 Day 2 的重点。</p>
+      <p><span class="hl">卡片现代化</span>：在替代支付方式高速增长的背景下，为什么卡片现代化仍然不可或缺？如何个性化卡片产品？如何最小化支付摩擦和误拒？</p>
+    </div>
+  </div>
+
+  <!-- TRACK 4: RISK & COMPLIANCE -->
+  <div class="track">
+    <div class="track-header">
+      <div class="track-icon risk">🛡️</div>
+      <div>
+        <div class="track-title">主线四：风控、合规与网络安全</div>
+        <div class="track-sub">Deepfake、Agentic AI 欺诈、AMLA 与后量子安全</div>
+      </div>
+    </div>
+    <div class="track-body">
+      <p><strong>金融犯罪与 AI 的军备竞赛是本届最具紧迫感的议题。</strong>超过 50% 的现代欺诈已涉及 AI 驱动的手段，从超逼真的 deepfake 到自动化钓鱼攻击。行业面临的不是"是否会发生"，而是"如何在规模化中防御"。</p>
+
+      <p class="sub-h3">关键议题方向</p>
+      <p><span class="hl">Deepfake 与合成身份</span>：Deepfake 正在绕过 KYC 身份验证——FinCEN 已发布专项警报。会上讨论了行为生物识别（打字节奏、设备交互模式）作为比传统生物识别更强的信号，以及 Verification of Payee (VoP) 在实时欺诈检测中的作用。</p>
+      <p><span class="hl">APP 欺诈防范</span>：从英国的赔偿模型到欧盟的 PSR1 法规，会上评估了各地反授权推送支付欺诈的监管努力和经验教训。</p>
+      <p><span class="hl">AMLA：欧盟新反洗钱监管机构</span>：AMLA 将确定最终技术标准和统一模板，传统的"合规打勾"时代正式结束。</p>
+      <p><span class="hl">统一金融犯罪框架</span>：行业倡导打破欺诈、反洗钱、制裁筛查和 KYC 之间的传统孤岛，建立统一的风险管理框架，共享分析骨干和案件管理生态。</p>
+      <p><span class="hl">后量子密码学</span>：尽管实际威胁尚远，但银行已开始讨论从"收集现在解密以后"攻击中保护长期敏感数据的策略。</p>
+      <p><span class="hl">运营韧性</span>：在 AI 失败可能级联为系统性中断的背景下，如何确保运营韧性？英国财政部预计将指定数个关键第三方进行加强审查。</p>
+    </div>
+  </div>
+
+  <!-- TRACK 5: STRATEGY & BIZ MODEL -->
+  <div class="track">
+    <div class="track-header">
+      <div class="track-icon strat">📊</div>
+      <div>
+        <div class="track-title">主线五：战略与商业模式</div>
+        <div class="track-sub">并购整合、ESG、中小企业贷款与数字身份</div>
+      </div>
+    </div>
+    <div class="track-body">
+      <p><strong>本届峰会战略层面的讨论集中在"如何在不确定性中定位增长"。</strong></p>
+
+      <p class="sub-h3">关键议题方向</p>
+      <p><span class="hl">并购与整合</span>：银行如何在整合中定位？地缘政治和经济不确定性下的适应策略。传统银行可以从挑战者银行的商业模式中学到什么？</p>
+      <p><span class="hl">从 SME 到大众富裕市场</span>：银行如何成功拓展和增长新细分市场？AI 如何变革信用评估和中小企业贷款策略？</p>
+      <p><span class="hl">可持续金融</span>：如何导航气候风险？如何简化 ESG 报告？如何为中小企业解锁可持续发展机会？绿色金融和可持续关联的数字基础设施正从边缘话题走向聚光灯下。</p>
+      <p><span class="hl">数字身份</span>：EU Digital Identity Wallets 的部署、deepfake 对抗、银行验证的数字信任模型。讨论方向包括 eKYC/AML 简化、生物识别认证的下一步、身份与支付钱包的融合趋势。</p>
+      <p><span class="hl">高利率环境的商业模式重塑</span>：Simon-Kucher 参与的圆桌聚焦了住房市场前景、高利率经济下的商业模式重构，以及从 ISA 到新储蓄产品的演变。</p>
+      <p><span class="hl">生活事件银行</span>：银行如何围绕关键人生事件（从育儿到退休）设计和交付产品？如何构建生态伙伴关系（保险、房地产）？</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 04 MATURITY SIGNALS ==================== -->
+<section class="section">
+  <div class="section-num">04</div>
+  <h2>趋势成熟度信号</h2>
+  <p class="section-lead">哪些话题进入执行期？哪些仍在激辩？哪些是早期信号？</p>
+
+  <div class="maturity-grid">
+    <div class="maturity-row">
+      <span class="signal consensus">已有共识</span>
+      <span class="topic">核心银行现代化 → 云原生/模块化/API</span>
+      <span class="detail">行业统一转向交付模式</span>
+    </div>
+    <div class="maturity-row">
+      <span class="signal consensus">已有共识</span>
+      <span class="topic">AI 是架构问题而非功能需求</span>
+      <span class="detail">为 AI 而设计，而非事后添加</span>
+    </div>
+    <div class="maturity-row">
+      <span class="signal consensus">已有共识</span>
+      <span class="topic">Build vs Buy → 采购核心，自建客户面</span>
+      <span class="detail">Investec 模式成为行业范式</span>
+    </div>
+    <div class="maturity-row">
+      <span class="signal consensus">已有共识</span>
+      <span class="topic">渐进式迁移优于 Big-bang 重建</span>
+      <span class="detail">先证明架构，再有意扩展</span>
+    </div>
+    <div class="maturity-row">
+      <span class="signal debating">激烈讨论</span>
+      <span class="topic">稳定币在跨境支付中的实际可行性</span>
+      <span class="detail">技术可行 vs 流动性瓶颈</span>
+    </div>
+    <div class="maturity-row">
+      <span class="signal debating">激烈讨论</span>
+      <span class="topic">Responsible AI 的监管路径</span>
+      <span class="detail">原则导向 vs 规则导向</span>
+    </div>
+    <div class="maturity-row">
+      <span class="signal debating">激烈讨论</span>
+      <span class="topic">Agentic AI 在欺诈防御中的自主权边界</span>
+      <span class="detail">自主决策 vs 可审计性</span>
+    </div>
+    <div class="maturity-row">
+      <span class="signal debating">激烈讨论</span>
+      <span class="topic">SWIFT 是否被稳定币替代？</span>
+      <span class="detail">跨境支付制度变革的时间表</span>
+    </div>
+    <div class="maturity-row">
+      <span class="signal emerging">早期信号</span>
+      <span class="topic">Agentic Commerce — 机器对机器支付</span>
+      <span class="detail">AI Agent 代购引发新欺诈范式</span>
+    </div>
+    <div class="maturity-row">
+      <span class="signal emerging">早期信号</span>
+      <span class="topic">"Human over the loop" 替代 "Human in the loop"</span>
+      <span class="detail">AI 规模化下的新治理模型</span>
+    </div>
+    <div class="maturity-row">
+      <span class="signal emerging">早期信号</span>
+      <span class="topic">后量子密码学在金融领域的部署</span>
+      <span class="detail">尚早但已进入战略规划</span>
+    </div>
+    <div class="maturity-row">
+      <span class="signal emerging">早期信号</span>
+      <span class="topic">身份钱包与支付钱包的融合</span>
+      <span class="detail">EU eID 与银行验证信任的交汇</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 05 AGENDA HIGHLIGHTS ==================== -->
+<section class="section">
+  <div class="section-num">05</div>
+  <h2>议程亮点精选</h2>
+  <p class="section-lead">Day 1 & Day 2 关键 Session 摘要</p>
+
+  <div class="agenda-day">
+    <h4>DAY 1 — 3月9日（周一）</h4>
+    <div class="agenda-item">
+      <div class="time">开幕 Keynote</div>
+      <div>
+        <div class="title">CEO Leaders Forum</div>
+        <div class="speakers-inline">Barclays · Standard Chartered · ING 三大行 CEO/COO</div>
+      </div>
+    </div>
+    <div class="agenda-item">
+      <div class="time">Stage 1</div>
+      <div>
+        <div class="title">认知银行时代：超越被动式客户体验</div>
+        <div class="speakers-inline">Lloyds Banking Group · NatWest · Nationwide</div>
+      </div>
+    </div>
+    <div class="agenda-item">
+      <div class="time">Stage 1</div>
+      <div>
+        <div class="title">企业级 AI：从个性化到流程优化</div>
+        <div class="speakers-inline">Danske Bank · ING · Bank of Ireland</div>
+      </div>
+    </div>
+    <div class="agenda-item">
+      <div class="time">Stage 2</div>
+      <div>
+        <div class="title">即时支付、流动性与跨境支付未来</div>
+        <div class="speakers-inline">Barclays Payments · JP Morgan · Bank of England · Intercope</div>
+      </div>
+    </div>
+    <div class="agenda-item">
+      <div class="time">Stage 2</div>
+      <div>
+        <div class="title">稳定币浪潮：可编程支付与 SWIFT 终结论</div>
+        <div class="speakers-inline">Nordea · Deutsche Bank · Ant Group 等案例</div>
+      </div>
+    </div>
+    <div class="agenda-item">
+      <div class="time">Stage 3</div>
+      <div>
+        <div class="title">数字身份：eID、Deepfake 对抗与银行验证信任</div>
+        <div class="speakers-inline">多机构圆桌</div>
+      </div>
+    </div>
+    <div class="agenda-item">
+      <div class="time">Startup City</div>
+      <div>
+        <div class="title">初创企业路演与 VC 投资者对话</div>
+        <div class="speakers-inline">Mouro Capital · Citi Ventures · CommerzVentures 等</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="agenda-day">
+    <h4>DAY 2 — 3月10日（周二）</h4>
+    <div class="agenda-item">
+      <div class="time">Keynote</div>
+      <div>
+        <div class="title">开放金融与全球支付新格局</div>
+        <div class="speakers-inline">Nationwide · Alipay · bunq</div>
+      </div>
+    </div>
+    <div class="agenda-item">
+      <div class="time">Stage 1</div>
+      <div>
+        <div class="title">数据现代化、转型 ROI 与云策略</div>
+        <div class="speakers-inline">BBVA · Deutsche Bank · Standard Chartered</div>
+      </div>
+    </div>
+    <div class="agenda-item">
+      <div class="time">Stage 1</div>
+      <div>
+        <div class="title">监管协作创新：FCA + 德国银行业协会</div>
+        <div class="speakers-inline">FCA · Association of German Banks</div>
+      </div>
+    </div>
+    <div class="agenda-item">
+      <div class="time">Stage 2</div>
+      <div>
+        <div class="title">卡片现代化与钱包战争</div>
+        <div class="speakers-inline">Commerzbank · HSBC · NatWest</div>
+      </div>
+    </div>
+    <div class="agenda-item">
+      <div class="time">Stage 2</div>
+      <div>
+        <div class="title">APP 欺诈防范与反金融犯罪 AI</div>
+        <div class="speakers-inline">Commerzbank · ABN AMRO · Citi</div>
+      </div>
+    </div>
+    <div class="agenda-item">
+      <div class="time">Stage 3</div>
+      <div>
+        <div class="title">Building Societies 数字化转型</div>
+        <div class="speakers-inline">Melton · Bath · Skipton Building Societies</div>
+      </div>
+    </div>
+    <div class="agenda-item">
+      <div class="time">Stage 3</div>
+      <div>
+        <div class="title">抵押贷款创新与高 LTV 产品</div>
+        <div class="speakers-inline">多 Building Society 参与</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 06 KEY TAKEAWAYS ==================== -->
+<section class="section">
+  <div class="section-num">06</div>
+  <h2>核心观点提炼</h2>
+  <p class="section-lead">从嘉宾发言与会后复盘中提取的最重要信号</p>
+
+  <div class="quote">
+    <div class="text">整个行业终于拐了个弯。到处走走，对话都已经从"讨论现代化"转向了"实际交付"。不是抽象的路线图，而是真正的程序、真正的架构变革和真正的商业成果。</div>
+    <div class="attr">— Hugo Moss, Commercial Lead, 10x Banking（会后复盘文章）</div>
+  </div>
+
+  <div class="quote">
+    <div class="text">关于 AI 的讨论无处不在，但语调与 2025 年的炒作周期截然不同——领导者以令人耳目一新的务实态度谈论 AI。AI 正在成为一个架构问题，而不是一个功能需求。</div>
+    <div class="attr">— Hugo Moss, 10x Banking（会后观察）</div>
+  </div>
+
+  <div class="quote">
+    <div class="text">联系中心一直被当作需要管理的成本。但现在率先行动的公司正在将其视为收入驱动器——当每次对话都是智能的、有上下文的、与 CRM 数据连接的，联系中心就不再是被动的了。</div>
+    <div class="attr">— Natterbox（MoneyLIVE 赞助商 Voice AI 主题文章）</div>
+  </div>
+
+  <div class="quote">
+    <div class="text">头条技术——即时支付方案、稳定币和央行数字货币——虽然必要但远远不够。行业最大的约束可能不是技术，而是流动性。</div>
+    <div class="attr">— 3月9日支付专题 Panel 共识（Barclays · JP Morgan · Bank of England · Intercope）</div>
+  </div>
+
+  <p style="margin-top:24px;"><strong>综合提炼：</strong>MoneyLIVE 2026 的核心叙事是<span class="hl">"从战略到执行的系统性切换"</span>。无论是核心银行现代化、AI 部署、还是支付基础设施升级，行业已经不在讨论"要不要做"，而是在讨论"怎么做、在哪做、如何衡量"。同时，AI 带来的安全威胁（deepfake、合成身份、agentic 欺诈）与 AI 带来的效率提升形成了紧迫的对偶张力——这种张力将定义未来 2-3 年的行业走向。</p>
+</section>
+
+<!-- ==================== 07 SOURCES ==================== -->
+<section class="section">
+  <div class="section-num">07</div>
+  <h2>信息来源</h2>
+  <p class="section-lead">本报告综合以下来源整理</p>
+  <p style="font-size:13px;color:var(--grey);line-height:2;">
+    MoneyLIVE Summit 官方网站（议程、嘉宾、Key Themes）·
+    10x Banking 会后复盘文章 (2026.3.11) ·
+    PaymentExpert 支付流动性专题报道 (2026.3.10) ·
+    Natterbox Voice AI 赞助商文章 ·
+    Publicis Sapient「Banking on Intelligence」MoneyLIVE 预告文章 ·
+    BusinessCloud MoneyLIVE 2026 预览 ·
+    The Paypers 2026 支付行业活动日历 ·
+    FinTech Strategy MoneyLIVE 2025 回顾（作为历届对比参考）·
+    BCLP 英国金融 AI 监管分析 ·
+    FCA Agentic AI 评估公告 ·
+    Experian 2026 欺诈预测报告 ·
+    AML Intelligence 2026 反洗钱趋势分析
+  </p>
+</section>
+
+</main>
+
+<footer class="footer">
+  <strong>MoneyLIVE Summit 2026 · 深度洞察报告</strong><br>
+  整理人：GG CUI · 整理日期：2026年3月13日<br>
+  本报告基于公开信息综合整理，不代表任何参会机构的官方立场
+</footer>
+
+</body>
+</html>
